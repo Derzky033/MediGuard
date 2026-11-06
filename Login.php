@@ -1,0 +1,63 @@
+<?php
+
+require_once __DIR__ . '/includes/auth.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.html');
+    exit;
+}
+
+if (!empty($_SESSION['uid'])) {
+    header('Location: dashboard.php');
+    exit;
+}
+
+csrf_check();
+
+$username = trim($_POST['username'] ?? '');
+$password = $_POST['password'] ?? '';
+$error = '';
+
+$statement = $pdo->prepare('SELECT * FROM users WHERE username=?');
+$statement->execute([$username]);
+$user = $statement->fetch();
+
+if (!$user) {
+    audit('Login attempt for unknown user "' . substr($username, 0, 30) . '"', 'warning', null, 'anonymous');
+    $error = 'Wrong username or password.';
+} elseif (!$user['is_active']) {
+    audit('Blocked login: account deactivated', 'high', $user['id'], $user['username']);
+    $error = 'This account is deactivated. Contact an administrator.';
+} elseif (!password_verify($password, $user['password_hash'])) {
+    $attempts = $user['failed_attempts'] + 1;
+
+    if ($attempts >= 3) {
+        $pdo->prepare('UPDATE users SET failed_attempts=?,is_active=0,locked_at=NOW() WHERE id=?')
+            ->execute([$attempts, $user['id']]);
+        audit('Account locked after 3 failed logins', 'high', $user['id'], $user['username']);
+        $error = 'Account locked after 3 failed attempts.';
+    } else {
+        $pdo->prepare('UPDATE users SET failed_attempts=? WHERE id=?')
+            ->execute([$attempts, $user['id']]);
+        audit("Failed login ($attempts/3)", 'warning', $user['id'], $user['username']);
+        $error = 'Wrong username or password. ' . (3 - $attempts) . ' attempt(s) left.';
+    }
+} else {
+    session_regenerate_id(true);
+    $_SESSION = [
+        'uid' => $user['id'],
+        'username' => $user['username'],
+        'name' => $user['full_name'],
+        'role' => $user['role'],
+        'patient_id' => $user['patient_id'],
+        'last' => time(),
+    ];
+    $pdo->prepare('UPDATE users SET failed_attempts=0,last_login=NOW() WHERE id=?')->execute([$user['id']]);
+    audit('Login success');
+    header('Location: dashboard.php');
+    exit;
+}
+
+flash($error, true);
+header('Location: index.html');
+exit;
