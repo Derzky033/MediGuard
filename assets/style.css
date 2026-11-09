@@ -385,6 +385,7 @@ summary {
 .shield {
     font-size: 100px;
     animation: float 10s ease-in-out infinite;
+    animation-timing-function: ease-in-out;
 }
 
 @keyframes float {
