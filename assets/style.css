@@ -383,8 +383,8 @@ summary {
 }
 
 .shield {
-    font-size: 50px;
-    animation: float 4s ease-in-out infinite;
+    font-size: 100px;
+    animation: float 10s ease-in-out infinite;
 }
 
 @keyframes float {
