@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/settings.php';
+require_once __DIR__ . '/otp.php';
 
 ini_set('session.use_strict_mode', '1');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict']);
@@ -83,7 +84,8 @@ function require_login()
     }
 
     $statement = $pdo->prepare(
-        'SELECT u.is_active,COALESCE(s.session_minutes,10) AS minutes,COALESCE(s.force_password_change,0) AS force_change '
+        'SELECT u.is_active,u.role,u.patient_id,u.full_name,u.username,u.avatar,'
+        . 'COALESCE(s.session_minutes,10) AS minutes,COALESCE(s.force_password_change,0) AS force_change '
         . 'FROM users u LEFT JOIN user_settings s ON s.user_id=u.id WHERE u.id=?'
     );
     $statement->execute([$_SESSION['uid']]);
@@ -98,6 +100,12 @@ function require_login()
         exit;
     }
 
+    // Keep the session in step with the database, so admin changes apply right away.
+    $_SESSION['role'] = $account['role'];
+    $_SESSION['patient_id'] = $account['patient_id'];
+    $_SESSION['name'] = $account['full_name'];
+    $_SESSION['username'] = $account['username'];
+    $_SESSION['avatar'] = $account['avatar'];
     $_SESSION['ttl'] = ((int) $account['minutes']) * 60;
 
     if (time() - ($_SESSION['last'] ?? 0) > $_SESSION['ttl']) {

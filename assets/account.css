@@ -1,0 +1,53 @@
+/* Top bar avatar and the Account page */
+.who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--acc);
+    flex: none;
+}
+
+.init {
+    display: inline-grid;
+    place-items: center;
+    background: var(--acc);
+    color: #06171a;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.av-big {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--acc);
+    flex: none;
+}
+
+span.av-big.init {
+    font-size: 30px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.upload {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 260px;
+    flex: 1;
+}

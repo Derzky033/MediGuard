@@ -51,6 +51,7 @@ if (!$user) {
         'name' => $user['full_name'],
         'role' => $user['role'],
         'patient_id' => $user['patient_id'],
+        'avatar' => $user['avatar'],
         'last' => time(),
     ];
     $pdo->prepare('UPDATE users SET failed_attempts=0,last_login=NOW() WHERE id=?')->execute([$user['id']]);
