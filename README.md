@@ -24,6 +24,7 @@ MediGuard is a web-based healthcare information system designed to help manage p
 - Medical Information Management
 - Secure Session Management
 - Password Protection
+- Every users can change their password
 
 ## Technologies Used
 
@@ -63,8 +64,11 @@ The project aims to demonstrate how information security principles can be appli
 
 ## Developers
 
+Leader : Morales, Derick M.
+
 **MediGuard – IAS 1 Final Project**
 
 Developed for academic purposes.
 
+##### Proff. Kyle Almenanza
 ---

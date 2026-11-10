@@ -84,14 +84,14 @@ CREATE TABLE audit_logs (
 ) ENGINE=InnoDB;
 
 INSERT INTO users (username, full_name, password_hash, role, patient_id, is_active) VALUES
-('admin', 'Ada Reyes', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'admin', NULL, 1),
-('drsantos', 'Dr. Luis Santos', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'doctor', NULL, 1),
-('drlim', 'Dr. Mei Lim', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'doctor', NULL, 1),
-('nurse', 'Joy Bautista, RN', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'nurse', NULL, 1),
-('records', 'Mark Villanueva', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'records', NULL, 1),
-('juan', 'Juan Dela Cruz', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'patient', 1, 1),
-('maria', 'Maria Reyes', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'patient', 2, 1),
-('oldstaff', 'Rico Tan (deactivated)', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'nurse', NULL, 0);
+('Derick', 'Morales, Derick', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'admin', NULL, 1),
+('jeanne', 'Magallanes, Je-annekim', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'doctor', NULL, 1),
+('Reneboy', 'Salinel, Reneboy', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'doctor', NULL, 1),
+('Recto', 'Recto, Jeo Paul', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'nurse', NULL, 1),
+('Vince', 'Rosqueta, Vince', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'records', NULL, 1),
+('Ponayo', 'Ponayo, Lemuel', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'patient', 1, 1),
+('Samar', 'Samar, Micheal', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'patient', 2, 1),
+('Derick1', 'Derick', '$2b$12$nO0bFz6BmPywgfMbl1BFve.iGgXdGxaHZ3bl5LBTfZPmh754itpeS', 'nurse', NULL, 0);
 
 INSERT INTO patients (patient_no, full_name, dob, blood_type, contact, address, doctor_id) VALUES
 ('P-2026-0001', 'Juan Dela Cruz', '1991-04-12', 'O+', '0917-000-0001', 'Quezon City', 2),
