@@ -26,8 +26,6 @@ MediGuard is a web-based healthcare information system designed to help manage p
 - Password Protection
 - Every users can change their password
 
-## Technologies Used
-
 ### Use this command in terminal to commit and push
 
 ##### cd ~/Desktop/mediguard-repo
@@ -39,9 +37,8 @@ MediGuard is a web-based healthcare information system designed to help manage p
 #####  "$HT/mediguard_v2/" ./
 ##### git status
 ##### git add -A
-##### git commit -m "Add profile picture, recovery email verification, forgot password, role management, activity charts, audit bulk delete"
+##### git commit -m "ituhh..."
 ##### git push origin v2
-
 
 
 ## Technologies Used
