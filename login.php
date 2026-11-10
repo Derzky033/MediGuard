@@ -29,18 +29,19 @@ if (!$user) {
     audit('Blocked login: account deactivated', 'high', $user['id'], $user['username']);
     $error = 'This account is deactivated. Contact an administrator.';
 } elseif (!password_verify($password, $user['password_hash'])) {
+    $limit = login_attempt_limit($pdo, (int) $user['id']);
     $attempts = $user['failed_attempts'] + 1;
 
-    if ($attempts >= 3) {
+    if ($attempts >= $limit) {
         $pdo->prepare('UPDATE users SET failed_attempts=?,is_active=0,locked_at=NOW() WHERE id=?')
             ->execute([$attempts, $user['id']]);
-        audit('Account locked after 3 failed logins', 'high', $user['id'], $user['username']);
-        $error = 'Account locked after 3 failed attempts.';
+        audit("Account locked after $limit failed logins", 'high', $user['id'], $user['username']);
+        $error = "Account locked after $limit failed attempts.";
     } else {
         $pdo->prepare('UPDATE users SET failed_attempts=? WHERE id=?')
             ->execute([$attempts, $user['id']]);
-        audit("Failed login ($attempts/3)", 'warning', $user['id'], $user['username']);
-        $error = 'Wrong username or password. ' . (3 - $attempts) . ' attempt(s) left.';
+        audit("Failed login ($attempts/$limit)", 'warning', $user['id'], $user['username']);
+        $error = 'Wrong username or password. ' . ($limit - $attempts) . ' attempt(s) left.';
     }
 } else {
     session_regenerate_id(true);
@@ -50,6 +51,7 @@ if (!$user) {
         'name' => $user['full_name'],
         'role' => $user['role'],
         'patient_id' => $user['patient_id'],
+        'avatar' => $user['avatar'],
         'last' => time(),
     ];
     $pdo->prepare('UPDATE users SET failed_attempts=0,last_login=NOW() WHERE id=?')->execute([$user['id']]);

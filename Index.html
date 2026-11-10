@@ -6,30 +6,68 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
     <title>Sign in · MediGuard</title>
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/login.css">
 </head>
 <body class="login">
-    <section class="hero">
-        <div class="shield">🛡️</div>
-        <h1>MediGuard</h1>
-        <svg class="ecg" viewBox="0 0 400 80">
-            <path d="M0 40H60L70 40 78 10 90 70 100 40H160L168 33 176 40H260L270 40 278 10 290 70 300 40H400"/>
-        </svg>
-        <p>Patient records, protected by role. Every view, change and failed attempt is written to the audit trail.</p>
-    </section>
+    <div class="bg" aria-hidden="true">
+        <span class="orb o1"></span>
+        <span class="orb o2"></span>
+        <span class="orb o3"></span>
+        <div class="grid"></div>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
 
-    <form class="pane" method="post" action="login.php" data-validate autocomplete="off">
-        <h2>Sign in</h2>
-        <input type="hidden" name="csrf" id="csrf" value="">
-        <label>Username
-            <input name="username" required maxlength="30">
-        </label>
-        <label>Password
-            <input name="password" type="password" required>
-        </label>
-        <div class="err" role="alert"></div>
-        <button class="btn" type="submit">Sign in</button>
-    </form>
+    <main class="wrap">
+        <section class="hero">
+            <div class="shield-wrap">
+                <div class="pulse"></div>
+                <div class="shield">🛡️</div>
+            </div>
+            <h1 class="brand"><span>M</span><span>e</span><span>d</span><span>i</span><span>G</span><span>u</span><span>a</span><span>r</span><span>d</span></h1>
+            <svg class="ecg" viewBox="0 0 400 80" aria-hidden="true">
+                <path d="M0 40H60L70 40 78 10 90 70 100 40H160L168 33 176 40H260L270 40 278 10 290 70 300 40H400"/>
+            </svg>
+            <p class="tagline">Patient records, protected by role. Every view, change and failed attempt is written to the audit trail.</p>
+        </section>
 
+        <form class="pane" method="post" action="login.php" data-validate autocomplete="off">
+            <h2>Sign in</h2>
+            <input type="hidden" name="csrf" id="csrf" value="">
+            <label>Username
+                <input name="username" required maxlength="30">
+            </label>
+            <label>Password
+                <input name="password" type="password" required>
+            </label>
+            <div class="err" role="alert"></div>
+            <button class="btn" type="submit"><span>Sign in</span></button>
+            <a class="forgot" href="forgot.php">Forgot password?</a>
+        </form>
+    </main>
+
+    <footer class="dev">
+        <p class="dev-title">Developed by: <strong>Derick</strong></p>
+        <nav class="socials" aria-label="Developer social media">
+            <!-- CHANGE THESE LINKS to your own accounts -->
+            <a class="s fb" href="https://www.facebook.com/YOUR_PAGE" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4.1V11H7.5v3.5H10V21h3.5v-6.5h2.6l.5-3.5h-3.1V8.8c0-.5.3-.8.9-.8z"/></svg>
+            </a>
+            <a class="s gh" href="https://github.com/derzky033-gif" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+            </a>
+            <a class="s tt" href="https://www.tiktok.com/@YOUR_HANDLE" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M16 3c.3 2.4 1.8 4.1 4 4.4v3.1c-1.5 0-2.9-.5-4-1.2v6.2c0 3.2-2.6 5.5-5.5 5.5S5 18.7 5 15.5 7.4 10 10.5 10v3.2c-1.3 0-2.3 1-2.3 2.3s1 2.3 2.3 2.3 2.4-1 2.4-2.4V3z"/></svg>
+            </a>
+            <a class="s li" href="https://www.linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9.5 9H13v1.5c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.5 2.4 4.5 5.6V20H17v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H9.5z"/></svg>
+            </a>
+            <a class="s ig" href="https://www.instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="assets/fx.js"></script>
     <script src="assets/app.js"></script>
 </body>
 </html>

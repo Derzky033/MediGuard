@@ -1,5 +1,30 @@
 <?php
 
+function initials($name)
+{
+    $parts = preg_split('/\s+/', trim((string) $name));
+    $letters = '';
+
+    foreach (array_slice($parts, 0, 2) as $part) {
+        if ($part !== '') {
+            $letters .= mb_strtoupper(mb_substr($part, 0, 1));
+        }
+    }
+
+    return $letters !== '' ? $letters : '?';
+}
+
+// Shows the uploaded picture if there is one, otherwise the initials.
+function avatar_tag($id, $file, $name, $class = 'av')
+{
+    if (!empty($file)) {
+        return '<img class="' . $class . '" alt="" src="avatar.php?id=' . (int) $id . '&amp;v='
+            . substr(md5($file), 0, 8) . '">';
+    }
+
+    return '<span class="' . $class . ' init">' . e(initials($name)) . '</span>';
+}
+
 function page_start($title)
 {
     $menus = [
@@ -30,8 +55,9 @@ function page_start($title)
     ];
 
     $navigation = $menus[$_SESSION['role']];
+    $navigation[] = ['settings.php', 'Account'];
     $current = basename($_SERVER['SCRIPT_NAME']);
-    $remaining = SESSION_TTL - (time() - $_SESSION['last']);
+    $remaining = ($_SESSION['ttl'] ?? SESSION_TTL) - (time() - $_SESSION['last']);
     $notice = flash();
     ?>
 <!doctype html>
@@ -41,6 +67,7 @@ function page_start($title)
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title><?= e($title) ?> · MediGuard</title>
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/account.css">
 </head>
 <body>
 <div class="shell">
@@ -52,7 +79,10 @@ function page_start($title)
     </aside>
     <main>
         <div class="top">
-            <div><b><?= e($_SESSION['name']) ?></b> <span class="tag"><?= e(ROLES[$_SESSION['role']]) ?></span></div>
+            <div class="who">
+                <?= avatar_tag($_SESSION['uid'], $_SESSION['avatar'] ?? null, $_SESSION['name']) ?>
+                <div><b><?= e($_SESSION['name']) ?></b> <span class="tag"><?= e(ROLES[$_SESSION['role']]) ?></span></div>
+            </div>
             <div class="sess">
                 <div class="mono" id="st" data-ttl="<?= $remaining ?>"></div>
                 <div class="bar"><i id="sb"></i></div>
