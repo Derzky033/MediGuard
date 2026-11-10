@@ -76,6 +76,7 @@ page_start('Users');
                         <td><?= $user['failed_attempts'] ?></td>
                         <td><?= e($user['last_login'] ?? 'never') ?></td>
                         <td>
+                            <a class="btn ghost" href="user_settings.php?id=<?= $user['id'] ?>">Settings</a>
                             <form method="post">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="a" value="toggle">

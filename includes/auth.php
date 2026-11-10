@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/settings.php';
 
 ini_set('session.use_strict_mode', '1');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict']);
@@ -81,7 +82,25 @@ function require_login()
         exit;
     }
 
-    if (time() - ($_SESSION['last'] ?? 0) > SESSION_TTL) {
+    $statement = $pdo->prepare(
+        'SELECT u.is_active,COALESCE(s.session_minutes,10) AS minutes,COALESCE(s.force_password_change,0) AS force_change '
+        . 'FROM users u LEFT JOIN user_settings s ON s.user_id=u.id WHERE u.id=?'
+    );
+    $statement->execute([$_SESSION['uid']]);
+    $account = $statement->fetch();
+
+    if (!$account || !$account['is_active']) {
+        session_unset();
+        session_destroy();
+        session_start();
+        flash('Your account was deactivated.', true);
+        header('Location: index.html');
+        exit;
+    }
+
+    $_SESSION['ttl'] = ((int) $account['minutes']) * 60;
+
+    if (time() - ($_SESSION['last'] ?? 0) > $_SESSION['ttl']) {
         audit('Session expired');
         session_unset();
         session_destroy();
@@ -91,15 +110,9 @@ function require_login()
         exit;
     }
 
-    $statement = $pdo->prepare('SELECT is_active FROM users WHERE id=?');
-    $statement->execute([$_SESSION['uid']]);
-
-    if (!$statement->fetchColumn()) {
-        session_unset();
-        session_destroy();
-        session_start();
-        flash('Your account was deactivated.', true);
-        header('Location: index.html');
+    if ($account['force_change'] && basename($_SERVER['SCRIPT_NAME']) !== 'settings.php') {
+        flash('Your administrator requires you to change your password before continuing.', true);
+        header('Location: settings.php');
         exit;
     }
 

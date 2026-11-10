@@ -30,8 +30,9 @@ function page_start($title)
     ];
 
     $navigation = $menus[$_SESSION['role']];
+    $navigation[] = ['settings.php', 'Settings'];
     $current = basename($_SERVER['SCRIPT_NAME']);
-    $remaining = SESSION_TTL - (time() - $_SESSION['last']);
+    $remaining = ($_SESSION['ttl'] ?? SESSION_TTL) - (time() - $_SESSION['last']);
     $notice = flash();
     ?>
 <!doctype html>
