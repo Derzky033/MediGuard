@@ -1,6 +1,5 @@
 USE mediguard;
 
--- Per-user security settings (safe to run again)
 CREATE TABLE IF NOT EXISTS user_settings (
     user_id INT PRIMARY KEY,
     session_minutes TINYINT UNSIGNED NOT NULL DEFAULT 10,
@@ -12,13 +11,11 @@ CREATE TABLE IF NOT EXISTS user_settings (
 
 INSERT IGNORE INTO user_settings (user_id) SELECT id FROM users;
 
--- Profile, contact, Gmail, and profile picture columns
 ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(120) NULL;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at DATETIME NULL;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS contact_number VARCHAR(20) NULL;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar VARCHAR(255) NULL;
 
--- One-time codes for email verification and password reset
 CREATE TABLE IF NOT EXISTS otp_codes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,

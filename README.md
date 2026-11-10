@@ -28,6 +28,25 @@ MediGuard is a web-based healthcare information system designed to help manage p
 
 ## Technologies Used
 
+### Use this command in terminal to commit and push
+
+##### git status
+##### git add -A
+##### git status
+
+##### git fetch origin
+##### git log --oneline v2..origin/main
+##### git diff --stat v2...origin/main
+##### git checkout v2
+
+##### git pull origin v2                            
+##### git commit -m " "
+##### git push origin v2
+
+
+
+## Technologies Used
+
 - PHP
 - MySQL / MariaDB
 - HTML5
@@ -52,11 +71,11 @@ MediGuard is a web-based healthcare information system designed to help manage p
 2. Copy the MediGuard folder into the `htdocs` directory.
 3. Start Apache and MySQL.
 4. Open phpMyAdmin.
-5. Import `database/mediguard.sql`.
+5. Import `database/migration_v2.sql`.
 6. Configure the database connection in `config/db.php`.
 7. Open your browser and visit:
 
-   `http://localhost/mediguard/`
+   `http://localhost/mediguard_v2/`
 
 ## Project Purpose
 
@@ -64,7 +83,14 @@ The project aims to demonstrate how information security principles can be appli
 
 ## Developers
 
-Leader : Morales, Derick M.
+###  Leader: Morales, Derick
+### Member: Magallanes, Jeannekim
+###         Ponayo, Lemeul
+###         Salinel, Reneboy
+###         Rosqueta, Vince
+###         Recto, Jeo Paul
+###         Samar, Micheal
+
 
 **MediGuard – IAS 1 Final Project**
 
