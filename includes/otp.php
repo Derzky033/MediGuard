@@ -2,7 +2,6 @@
 
 require_once __DIR__ . '/mailer.php';
 
-// Creates a 6-digit code, emails it, and stores only a hash. Returns false when rate limited.
 function issue_otp(PDO $pdo, int $userId, string $purpose, string $email): bool
 {
     $count = $pdo->prepare('SELECT COUNT(*) FROM otp_codes WHERE user_id=? AND created_at > NOW() - INTERVAL 15 MINUTE');
@@ -30,7 +29,6 @@ function issue_otp(PDO $pdo, int $userId, string $purpose, string $email): bool
     return true;
 }
 
-// Returns the email the code was sent to when correct, otherwise null.
 function check_otp(PDO $pdo, int $userId, string $purpose, string $code): ?string
 {
     $statement = $pdo->prepare(

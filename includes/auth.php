@@ -100,7 +100,6 @@ function require_login()
         exit;
     }
 
-    // Keep the session in step with the database, so admin changes apply right away.
     $_SESSION['role'] = $account['role'];
     $_SESSION['patient_id'] = $account['patient_id'];
     $_SESSION['name'] = $account['full_name'];

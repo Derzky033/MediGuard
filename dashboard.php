@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/layout.php';
+require_once __DIR__ . '/includes/charts.php';
 
 require_login();
 
@@ -64,6 +65,44 @@ $descriptions = [
     'patient' => 'You can see your own records, and nobody else’s.',
 ];
 
+// Each role sees a chart of its own activity, grouped by day.
+$charts = [
+    'admin' => [
+        'SELECT DATE(created_at) AS day, COUNT(*) AS total FROM audit_logs '
+        . 'WHERE created_at >= CURDATE() - INTERVAL 13 DAY GROUP BY day',
+        [],
+        'All audit events per day, last 14 days',
+    ],
+    'doctor' => [
+        'SELECT DATE(m.created_at) AS day, COUNT(*) AS total FROM medical_records m '
+        . 'JOIN patients p ON p.id=m.patient_id WHERE p.doctor_id=? '
+        . 'AND m.created_at >= CURDATE() - INTERVAL 13 DAY GROUP BY day',
+        [$_SESSION['uid']],
+        'Records created for your patients, last 14 days',
+    ],
+    'nurse' => [
+        'SELECT DATE(created_at) AS day, COUNT(*) AS total FROM record_notes '
+        . 'WHERE nurse_id=? AND created_at >= CURDATE() - INTERVAL 13 DAY GROUP BY day',
+        [$_SESSION['uid']],
+        'Nursing notes you added, last 14 days',
+    ],
+    'records' => [
+        'SELECT DATE(created_at) AS day, COUNT(*) AS total FROM patients '
+        . 'WHERE created_at >= CURDATE() - INTERVAL 13 DAY GROUP BY day',
+        [],
+        'Patients registered, last 14 days',
+    ],
+    'patient' => [
+        'SELECT DATE(created_at) AS day, COUNT(*) AS total FROM audit_logs '
+        . 'WHERE user_id=? AND created_at >= CURDATE() - INTERVAL 13 DAY GROUP BY day',
+        [$_SESSION['uid']],
+        'Your activity, last 14 days',
+    ],
+];
+
+[$chartSql, $chartParams, $chartCaption] = $charts[$role];
+$series = daily_series($pdo, $chartSql, $chartParams);
+
 page_start('Good day, ' . explode(' ', $_SESSION['name'])[0]);
 ?>
         <p class="sub"><?= e($descriptions[$role]) ?></p>
@@ -71,6 +110,10 @@ page_start('Good day, ' . explode(' ', $_SESSION['name'])[0]);
 <?php foreach ($statistics as $index => [$label, $count]): ?>
             <div class="card" style="--i:<?= $index ?>"><div class="big" data-c="<?= $count ?>">0</div><div class="lbl"><?= e($label) ?></div></div>
 <?php endforeach; ?>
+        </div>
+        <h3>Activity</h3>
+        <div class="card">
+            <?= render_bars($series, $chartCaption) ?>
         </div>
 <?php
 page_end();

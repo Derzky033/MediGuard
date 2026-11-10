@@ -14,7 +14,6 @@ function initials($name)
     return $letters !== '' ? $letters : '?';
 }
 
-// Shows the uploaded picture if there is one, otherwise the initials.
 function avatar_tag($id, $file, $name, $class = 'av')
 {
     if (!empty($file)) {
@@ -98,5 +97,5 @@ function page_start($title)
 
 function page_end()
 {
-    echo '</main></div><script src="assets/app.js"></script></body></html>';
+    echo '</main></div><script src="assets/app.js"></script><script src="assets/confirm.js"></script></body></html>';
 }
