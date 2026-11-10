@@ -383,8 +383,8 @@ summary {
 }
 
 .shield {
-    font-size: 100px;
-    animation: float 10s ease-in-out infinite;
+    font-size: 50px;
+    animation: float 3s ease-in-out infinite;
     animation-timing-function: ease-in-out;
 }
 
@@ -407,7 +407,7 @@ summary {
     stroke-linecap: round;
     stroke-dasharray: 520;
     stroke-dashoffset: 520;
-    animation: beat 2.6s linear infinite;
+    animation: beat 3.6s linear infinite;
     filter: drop-shadow(0 0 6px #35D0B8);
 }
 
