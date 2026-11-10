@@ -30,17 +30,16 @@ MediGuard is a web-based healthcare information system designed to help manage p
 
 ### Use this command in terminal to commit and push
 
+##### cd ~/Desktop/mediguard-repo
+##### git checkout v2
+##### HT=/Applications/XAMPP/xamppfiles/htdocs
+##### rsync -av --exclude='.git' --exclude='.DS_Store' \
+##### --exclude='config/db.php' --exclude='config/mail.php' \
+##### --exclude='uploads/avatars/*' --exclude='storage/*' \
+#####  "$HT/mediguard_v2/" ./
 ##### git status
 ##### git add -A
-##### git status
-
-##### git fetch origin
-##### git log --oneline v2..origin/main
-##### git diff --stat v2...origin/main
-##### git checkout v2
-
-##### git pull origin v2                            
-##### git commit -m " "
+##### git commit -m "Add profile picture, recovery email verification, forgot password, role management, activity charts, audit bulk delete"
 ##### git push origin v2
 
 
