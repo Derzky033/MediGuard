@@ -82,6 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($action === 'email_send') {
             $email = trim($_POST['email'] ?? '');
+            $_SESSION['email_draft'] = $email;
+            unset($_SESSION['email_draft']);
 
             if (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 flash('Enter a valid email address.', true);
@@ -144,7 +146,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     } catch (Throwable $exception) {
-        flash('Could not send the email. Check config/mail.php and your Gmail App Password.', true);
+        audit('Email sending failed: ' . $exception->getMessage(), 'warning');
+        flash('Could not send the email: ' . $exception->getMessage(), true);
     }
 
     header('Location: settings.php');
@@ -200,7 +203,7 @@ page_start('Account');
             <form method="post" data-validate class="row">
                 <?= csrf_field() ?>
                 <input type="hidden" name="a" value="email_send">
-                <input type="email" name="email" required maxlength="120" placeholder="yourname@gmail.com" style="max-width:320px">
+                <input type="email" name="email" required maxlength="120" placeholder="yourname@gmail.com" style="max-width:320px" value="<?= e($_SESSION['email_draft'] ?? '') ?>">
                 <button class="btn">Send verification code</button>
             </form>
 <?php if ($pending): ?>
