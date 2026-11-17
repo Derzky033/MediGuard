@@ -1,0 +1,3 @@
+CREATE USER IF NOT EXISTS 'mediguard_app'@'localhost' IDENTIFIED BY 'CHANGE_THIS_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE ON mediguard_v2.* TO 'mediguard_app'@'localhost';
+FLUSH PRIVILEGES;

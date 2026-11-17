@@ -16,7 +16,22 @@ csrf_check();
 
 $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
-$error = '';
+$ip = $_SERVER['REMOTE_ADDR'] ?? '';
+
+
+$throttle = $pdo->prepare(
+    "SELECT COUNT(*) FROM audit_logs WHERE ip=? "
+    . "AND (action LIKE 'Failed login%' OR action LIKE 'Login attempt for unknown user%') "
+    . "AND created_at > NOW() - INTERVAL 15 MINUTE"
+);
+$throttle->execute([$ip]);
+
+if ((int) $throttle->fetchColumn() >= 20) {
+    audit('High-risk: login throttled for this address', 'high', null, 'anonymous');
+    flash('Too many failed attempts from this network. Try again in 15 minutes.', true);
+    header('Location: index.html');
+    exit;
+}
 
 $statement = $pdo->prepare('SELECT * FROM users WHERE username=?');
 $statement->execute([$username]);

@@ -1,6 +1,5 @@
 <?php
 
-// Returns one entry per day for the last $days days, with zeros for days without activity.
 function daily_series(PDO $pdo, string $sql, array $params, int $days = 14): array
 {
     $statement = $pdo->prepare($sql);

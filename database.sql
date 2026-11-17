@@ -1,7 +1,3 @@
--- MediGuard database schema (MySQL / MariaDB, XAMPP).
--- Option 1: open localhost/mediguard/setup.php to create the database, tables, and demo accounts.
--- Option 2: import this file in phpMyAdmin (Import tab) to create the tables only.
--- Safe to run more than once: existing tables are not changed.
 CREATE DATABASE IF NOT EXISTS mediguard CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE mediguard;
 

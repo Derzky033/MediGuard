@@ -5,7 +5,15 @@ require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/otp.php';
 
 ini_set('session.use_strict_mode', '1');
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict']);
+ini_set('session.use_only_cookies', '1');
+
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'httponly' => true,
+    'secure' => !empty($_SERVER['HTTPS']),
+    'samesite' => 'Strict',
+]);
 session_start();
 
 const SESSION_TTL = 600;

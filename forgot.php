@@ -17,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = trim($_POST['username'] ?? '');
         $email = trim($_POST['email'] ?? '');
 
-        // Only verified emails work, and locked accounts can be recovered this way too.
         $statement = $pdo->prepare(
             'SELECT id,email FROM users WHERE username=? AND email=? AND email_verified_at IS NOT NULL '
             . 'AND (is_active=1 OR locked_at IS NOT NULL)'
@@ -39,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        // Same message whether or not the account exists, so nobody can probe for usernames.
         flash('If the details match a verified account, a code was sent to its Gmail address.');
         header('Location: forgot.php');
         exit;

@@ -8,7 +8,7 @@ require_login();
 
 $role = $_SESSION['role'];
 
-function count_rows($sql, $params = [])
+function count_rows(string $sql, array $params = []): int
 {
     global $pdo;
 
@@ -65,7 +65,6 @@ $descriptions = [
     'patient' => 'You can see your own records, and nobody else’s.',
 ];
 
-// Each role sees a chart of its own activity, grouped by day.
 $charts = [
     'admin' => [
         'SELECT DATE(created_at) AS day, COUNT(*) AS total FROM audit_logs '
