@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!in_array($days, [7, 30, 90, 365], true)) {
             flash('Choose a valid period.', true);
         } else {
-            // $days is checked against a fixed list above, so it is safe to put into the query.
+
             $count = $pdo->exec("DELETE FROM audit_logs WHERE created_at < NOW() - INTERVAL $days DAY");
 
             audit("Deleted $count audit entries older than $days days", 'high');

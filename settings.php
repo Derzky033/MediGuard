@@ -79,16 +79,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         }
-
+        
         if ($action === 'email_send') {
             $email = trim($_POST['email'] ?? '');
-            $_SESSION['email_draft'] = $email;
-            unset($_SESSION['email_draft']);
 
-            if (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $vq = $pdo->prepare('SELECT email_verified_at FROM users WHERE id=?');
+            $vq->execute([$userId]);
+
+            if ($vq->fetchColumn()) {
+                flash('Your recovery email is already verified.', true);
+            } elseif (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 flash('Enter a valid email address.', true);
             } else {
-                $check = $pdo->prepare('SELECT id FROM users WHERE email=? AND id<>?');
+                $check = $pdo->prepare('SELECT id FROM users WHERE email=? AND id=?');
                 $check->execute([$email, $userId]);
 
                 if ($check->fetch()) {
@@ -103,10 +106,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($action === 'email_verify') {
-            $code = preg_replace('/\D/', '', $_POST['code'] ?? '');
-            $target = check_otp($pdo, $userId, 'verify_email', $code);
+            $vq = $pdo->prepare('SELECT email_verified_at FROM users WHERE id=?');
+            $vq->execute([$userId]);
+            $alreadyVerified = (bool) $vq->fetchColumn();
 
-            if ($target === null) {
+            $code = preg_replace('/\\D/', '', $_POST['code'] ?? '');
+            $target = $alreadyVerified ? null : check_otp($pdo, $userId, 'verify_email', $code);
+
+            if ($alreadyVerified) {
+                flash('Your recovery email is already verified.', true);
+            } elseif ($target === null) {
                 audit('Failed email verification code', 'warning');
                 flash('The code is wrong or has expired.', true);
             } else {
@@ -157,6 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $statement = $pdo->prepare('SELECT * FROM users WHERE id=?');
 $statement->execute([$userId]);
 $me = $statement->fetch();
+$isVerified = !empty($me['email_verified_at']);
 
 $settings = get_settings($pdo, $userId);
 $pending = $_SESSION['email_pending'] ?? null;
@@ -192,7 +202,7 @@ page_start('Account');
         <h3>Recovery email (Gmail)</h3>
         <div class="card">
             <p>
-<?php if (!empty($me['email_verified_at'])): ?>
+<?php if ($isVerified): ?>
                 Verified: <b><?= e($me['email']) ?></b>
 <?php elseif (!empty($me['email'])): ?>
                 Not verified yet: <b><?= e($me['email']) ?></b>
@@ -203,10 +213,10 @@ page_start('Account');
             <form method="post" data-validate class="row">
                 <?= csrf_field() ?>
                 <input type="hidden" name="a" value="email_send">
-                <input type="email" name="email" required maxlength="120" placeholder="yourname@gmail.com" style="max-width:320px" value="<?= e($_SESSION['email_draft'] ?? '') ?>">
-                <button class="btn">Send verification code</button>
+                <input type="email" name="email" maxlength="120" placeholder="yourname@gmail.com" style="max-width:320px"<?= $isVerified ? ' disabled' : ' required' ?>>
+                <button class="btn"<?= $isVerified ? ' disabled' : '' ?>>Send verification code</button>
             </form>
-<?php if ($pending): ?>
+<?php if ($pending && !$isVerified): ?>
             <form method="post" data-validate class="row" style="margin-top:12px">
                 <?= csrf_field() ?>
                 <input type="hidden" name="a" value="email_verify">

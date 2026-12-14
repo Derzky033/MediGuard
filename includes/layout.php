@@ -1,6 +1,6 @@
 <?php
 
-function initials($name)
+function initials(?string $name)
 {
     $parts = preg_split('/\s+/', trim((string) $name));
     $letters = '';
@@ -14,7 +14,7 @@ function initials($name)
     return $letters !== '' ? $letters : '?';
 }
 
-function avatar_tag($id, $file, $name, $class = 'av')
+function avatar_tag(int $id, ?string $file, ?string $name, string $class = 'av')
 {
     if (!empty($file)) {
         return '<img class="' . $class . '" alt="" src="avatar.php?id=' . (int) $id . '&amp;v='
@@ -24,7 +24,7 @@ function avatar_tag($id, $file, $name, $class = 'av')
     return '<span class="' . $class . ' init">' . e(initials($name)) . '</span>';
 }
 
-function page_start($title)
+function page_start(string $title)
 {
     $menus = [
         'admin' => [
