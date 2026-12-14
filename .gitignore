@@ -4,7 +4,6 @@
 .env.*
 !.env.example
 
-# Local secrets and user data
 config/mail.php
 storage/*.log
 uploads/avatars/*
